@@ -40,7 +40,7 @@ export function TaxCalc() {
   const gross = Number(digits || '0')
   const tax = useMemo(() => calcTax(gross), [gross])
 
-  const taxShare = gross > 0 ? (tax.totalTax / gross) * 100 : 0
+  const taxShare = gross > 0 ? 100 - (tax.net / gross) * 100 : 0
   const netShare = gross > 0 ? (tax.net / gross) * 100 : 0
 
   function setAmount(value: number) {
@@ -125,8 +125,8 @@ export function TaxCalc() {
             <tr>
               <th scope="row">비과세</th>
               <td className="num">
-                {tax.taxFree > 0 ? formatWon(tax.taxFree) : '0원'}
-                <span className="cell-note">{formatWon(TAX_FREE_LIMIT)} 이하 전액 비과세</span>
+                {gross === 0 ? '-' : tax.taxFree > 0 ? formatWon(tax.taxFree) : '해당 없음'}
+                <span className="cell-note">{formatKoreanWon(TAX_FREE_LIMIT)} 이하 전액 비과세</span>
               </td>
             </tr>
             <tr>

@@ -277,8 +277,9 @@ export function Simulator() {
             당첨됐는지 보여 드려요.
           </p>
           <p className="hint tiny">
-            매주 1게임 · 5년이면 260게임, 30년이면 7,800게임을 한 번에 추첨해요. 1등 확률은 1/8,145,060이라
-            대부분의 결과가 ‘꽝’인 게 정상이에요.
+            매주 {gamesPerWeek}게임 · {years}년이면{' '}
+            {(gamesPerWeek * DRAWS_PER_YEAR * years).toLocaleString('ko-KR')}게임을 한 번에 추첨해요. 1등 확률은
+            1/8,145,060이라 대부분의 결과가 ‘꽝’인 게 정상이에요.
           </p>
         </div>
       )}
